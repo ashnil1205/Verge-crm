@@ -33,10 +33,10 @@ export async function proxy(request: NextRequest) {
     }
   );
 
-  const { data: { claims }, error } = await supabase.auth.getClaims();
+const { data, error } = await supabase.auth.getClaims();
 
-  const userId = claims?.sub;
-  const isAllowedAdmin = !!userId && allowedAdmins.includes(userId);
+const userId = data?.claims?.sub;
+const isAllowedAdmin = !!userId && allowedAdmins.includes(userId);
 
   if (request.nextUrl.pathname.startsWith("/dashboard") && (error || !isAllowedAdmin)) {
     const url = request.nextUrl.clone();
