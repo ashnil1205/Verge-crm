@@ -48,7 +48,7 @@ const emptyForm = {
   category: "",
   description: "",
   transaction_date: new Date().toISOString().slice(0, 10),
-payment_status: "paid",
+payment_status: "Completed",
   notes: "",
 };
 
@@ -283,7 +283,7 @@ payment_status: (item.payment_status || "paid").toLowerCase(),
 
       if (
         ["income", "revenue"].includes(type) &&
-        (item.payment_status || "Paid").toLowerCase() === "paid"
+        (item.payment_status || "Completed").toLowerCase() === "completed"
       ) {
         totals[month].income += Number(item.amount);
       }
@@ -350,9 +350,9 @@ payment_status: (item.payment_status || "paid").toLowerCase(),
     .filter(
       (item) =>
         ["income", "revenue"].includes(item.type.toLowerCase()) &&
-        ["pending", "unpaid"].includes(
-          (item.payment_status || "").toLowerCase()
-        ) &&
+        ["pending"].includes(
+  (item.payment_status || "").toLowerCase()
+) &&
         (selectedYear === "all" ||
           item.transaction_date.startsWith(selectedYear))
     )
@@ -612,9 +612,9 @@ payment_status: (item.payment_status || "paid").toLowerCase(),
                 onChange={(e) => updateField("payment_status", e.target.value)}
                 className={inputClass}
               >
-                <option value="paid">Paid</option>
-<option value="pending">Pending</option>
-<option value="unpaid">Unpaid</option>
+                <option value="Completed">Completed</option>
+<option value="Pending">Pending</option>
+<option value="Partially Paid">Partially Paid</option>
               </select>
             </label>
 
