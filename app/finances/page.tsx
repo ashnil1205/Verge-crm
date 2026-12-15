@@ -146,7 +146,7 @@ export default function FinancesPage() {
   function editTransaction(item: Transaction) {
     setEditingId(item.id);
     setForm({
-      type: item.type,
+      type: item.type.toLowerCase() === "income" ? "income" : "expense",
       client_id: item.client_id || "",
       amount: String(item.amount),
       category: item.category || "",
@@ -168,12 +168,9 @@ payment_status: (item.payment_status || "paid").toLowerCase(),
     const supabase = createClient();
 
     const payload = {
-      ...form,
-      client_id: form.client_id || null,
-      amount: Number(form.amount),
-      category: form.category || null,
-      description: form.description || null,
-      notes: form.notes || null,
+  ...form,
+  type: form.type === "income" ? "Income" : "Spending",
+  client_id: form.client_id || null,
     };
 
     const result = editingId
